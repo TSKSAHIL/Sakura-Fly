@@ -7,14 +7,10 @@
 //
 
 #import <UIKit/UIKit.h>
-#import <iAd/iAd.h>
-#import <AVFoundation/AVFoundation.h>
 #import <SpriteKit/SpriteKit.h>
 
-@interface InitialViewController : UIViewController <UITextFieldDelegate,ADInterstitialAdDelegate,ADBannerViewDelegate, AVAudioPlayerDelegate>
+@interface InitialViewController : UIViewController
 
 @property (nonatomic, copy) NSString *leaderboardIdentifier;
-
--(void)showFullScreenAd;
 
 @end

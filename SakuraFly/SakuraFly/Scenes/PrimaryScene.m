@@ -18,7 +18,7 @@ static const uint32_t wallCategory = 0x1 << 1;
 static const uint32_t holeCategory = 0x1 << 2;
 static const uint32_t groundCategory = 0x1 << 3;
 static const uint32_t edgeCategory = 0x1 << 4;
-static const uint32_t flowerCategory = 0x1 << 4;
+static const uint32_t flowerCategory = 0x1 << 5;
 
 @interface PrimaryScene() <SKPhysicsContactDelegate, RestartViewDelegate,GKGameCenterControllerDelegate>
 
@@ -92,7 +92,6 @@ static const uint32_t flowerCategory = 0x1 << 4;
     [_hero removeActionForKey:ACTIONKEY_FLY];
     [_tapToStart removeFromParent];
     [_hitSakuraToScore removeFromParent];
-    [self addResultLabelNode];
     SKAction *addWall = [SKAction sequence:@[
                                              [SKAction performSelector:@selector(addWall) onTarget:self],
                                              [SKAction waitForDuration:TIMEINTERVAL_ADDWALL],
@@ -105,13 +104,20 @@ static const uint32_t flowerCategory = 0x1 << 4;
     _isGameOver = YES;
     _isGameStart=NO;
     [_hero removeActionForKey:ACTIONKEY_MOVEHEAD];
+    _hero.physicsBody.velocity = CGVectorMake(0, 0);
+    _hero.physicsBody.affectedByGravity = NO;
     [self removeActionForKey:ACTIONKEY_ADDWALL];
+    [self removeActionForKey:ACTIONKEY_ADDFLOWER];
     [self enumerateChildNodesWithName:NODENAME_WALL usingBlock:^(SKNode *node, BOOL *stop) {
         [node removeActionForKey:ACTIONKEY_MOVEWALL];
     }];
     [self enumerateChildNodesWithName:NODENAME_HOLE usingBlock:^(SKNode *node, BOOL *stop) {
         [node removeActionForKey:ACTIONKEY_MOVEWALL];
     }];
+    [self enumerateChildNodesWithName:NODENAME_FLOWER usingBlock:^(SKNode *node, BOOL *stop) {
+        [node removeFromParent];
+    }];
+    [self playSoundWithName:@"sfx_hit.caf"];
     if([_labelNode.text isEqualToString:@""])
         _labelNode.text=@"0";
     NSString *result=_labelNode.text;
@@ -144,9 +150,7 @@ static const uint32_t flowerCategory = 0x1 << 4;
 
 - (void)playSoundWithName:(NSString *)fileName
 {
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-        [self runAction:[SKAction playSoundFileNamed:fileName waitForCompletion:YES]];
-    });
+    [self runAction:[SKAction playSoundFileNamed:fileName waitForCompletion:NO]];
 }
 
 #pragma mark - add method
@@ -199,7 +203,7 @@ static const uint32_t flowerCategory = 0x1 << 4;
     _hero.name = NODENAME_HERO;
     _hero.physicsBody.categoryBitMask = heroCategory;
     _hero.physicsBody.collisionBitMask = wallCategory | groundCategory|edgeCategory;
-    _hero.physicsBody.contactTestBitMask = holeCategory | wallCategory | groundCategory|flowerCategory;
+    _hero.physicsBody.contactTestBitMask = holeCategory | wallCategory | groundCategory | edgeCategory | flowerCategory;
     _hero.physicsBody.dynamic = YES;
     _hero.physicsBody.affectedByGravity = NO;
     _hero.physicsBody.allowsRotation = YES;
@@ -376,6 +380,9 @@ static const uint32_t flowerCategory = 0x1 << 4;
                 [burstNode runAction:[SKAction removeFromParent]];
             });
         }
+    } else if ((firstBody.categoryBitMask & heroCategory) &&
+               (secondBody.categoryBitMask & (wallCategory | groundCategory | edgeCategory))) {
+        [self gameOver];
     }
 }
 
