@@ -10,7 +10,6 @@
 		3E851E461B5054F900DB0BC2 /* ScoreLabel.m in Sources */ = {isa = PBXBuildFile; fileRef = 3E851E451B5054F900DB0BC2 /* ScoreLabel.m */; };
 		3EA67CB81B549B69002847CC /* GameKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EA67CB71B549B69002847CC /* GameKit.framework */; };
 		3EA67CC71B55F686002847CC /* MyParticle.sks in Resources */ = {isa = PBXBuildFile; fileRef = 3EA67CC51B55F686002847CC /* MyParticle.sks */; };
-		3EA67CCE1B560AE3002847CC /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EA67CCD1B560AE3002847CC /* iAd.framework */; };
 		3EA67CD01B560EBF002847CC /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EA67CCF1B560EBF002847CC /* StoreKit.framework */; };
 		3EAE66241C6F9E9800F0EDB8 /* chip.png in Resources */ = {isa = PBXBuildFile; fileRef = 3EAE66231C6F9E9800F0EDB8 /* chip.png */; };
 		3EAE67411C7A2A9E00F0EDB8 /* Sakura_FlyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAE67401C7A2A9E00F0EDB8 /* Sakura_FlyTests.swift */; };
@@ -48,7 +47,6 @@
 		3E851E451B5054F900DB0BC2 /* ScoreLabel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ScoreLabel.m; path = Scenes/ScoreLabel.m; sourceTree = "<group>"; };
 		3EA67CB71B549B69002847CC /* GameKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameKit.framework; path = System/Library/Frameworks/GameKit.framework; sourceTree = SDKROOT; };
 		3EA67CC51B55F686002847CC /* MyParticle.sks */ = {isa = PBXFileReference; lastKnownFileType = file.sks; path = MyParticle.sks; sourceTree = "<group>"; };
-		3EA67CCD1B560AE3002847CC /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = System/Library/Frameworks/iAd.framework; sourceTree = SDKROOT; };
 		3EA67CCF1B560EBF002847CC /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		3EAE66231C6F9E9800F0EDB8 /* chip.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = chip.png; path = SupportingFiles/chip.png; sourceTree = "<group>"; };
 		3EAE673E1C7A2A9E00F0EDB8 /* Sakura FlyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Sakura FlyTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -96,7 +94,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3EA67CCE1B560AE3002847CC /* iAd.framework in Frameworks */,
 				3EA67CD01B560EBF002847CC /* StoreKit.framework in Frameworks */,
 				9849F3CB19DC2811006FF547 /* SpriteKit.framework in Frameworks */,
 				9849F39719DC2777006FF547 /* CoreGraphics.framework in Frameworks */,
@@ -166,7 +163,6 @@
 			children = (
 				B474041B1C97307800AEADE9 /* GameKitHeaders.h */,
 				3EA67CCF1B560EBF002847CC /* StoreKit.framework */,
-				3EA67CCD1B560AE3002847CC /* iAd.framework */,
 				3EA67CB71B549B69002847CC /* GameKit.framework */,
 				9849F3CA19DC2811006FF547 /* SpriteKit.framework */,
 				9849F39419DC2777006FF547 /* Foundation.framework */,
